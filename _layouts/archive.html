@@ -1,0 +1,17 @@
+---
+layout: default
+full_width: true
+---
+<section class="hero">
+  <h1>{{ page.title | escape }}</h1>
+  {% include category-pills.html %}
+</section>
+<div class="post-card-grid">
+  {% assign articles = site.posts %}
+  {% if page.filter_category %}
+    {% assign articles = site.categories[page.filter_category] %}
+  {% endif %}
+  {% for post in articles %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>

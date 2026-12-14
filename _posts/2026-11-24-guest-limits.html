@@ -1,0 +1,24 @@
+---
+title: "Guest limits"
+permalink: "/guest-limits.html"
+description: "Omezy guest rules that are actually enforced: one interest, 15 minutes of voice or video, and no sign-in."
+layout: "article"
+category: "Chat Culture"
+legacy: true
+---
+<p>Updated 24 November 2026. These are the limits the server enforces. They are not a future account plan.</p>
+<h2>No sign-in</h2>
+<p>The account endpoint lists Google, Facebook, and Apple as disabled. There is no registered session, no saved preference, and no longer time allowance hiding behind a login button. The home page used to describe accounts as “coming soon.” They are not part of the product you can use today.</p>
+<h2>One interest</h2>
+<p>The guest maximum is one tag. The registered maximum in the configuration is five, and it does not apply while sign-in is off. Extra tags in a single pasted line are discarded after the first valid one.</p>
+<h2>Fifteen minutes of voice or video</h2>
+<p>The timer starts for a guest whose mode is voice or video. At 15 minutes the server sends a system message that the guest session is limited to 15 minutes, then it disconnects and closes the socket. Text mode does not start this timer. Leaving and starting a new voice or video session starts a new 15 minutes, as long as your IP is not blocked.</p>
+<h2>What is not limited by these rules</h2>
+<ul>
+<li>How many times you press Next.</li>
+<li>How long a text conversation runs, until you or the other person leaves.</li>
+<li>Which country button you pick.</li>
+</ul>
+<h2>What a limit is not</h2>
+<p>The 15-minute cap is not a moderation decision. A report block is separate: three reports against the same partner id can ban an IP for the life of the server process. That ban is described in <a href="/how-reports-work.html">how reports work</a>. Restarting your browser does not clear it. A server restart does.</p>
+<p>If you need a longer voice conversation than 15 minutes, Omezy will not provide it as a guest. Use text, or end the session and continue somewhere you already know the other person.</p>

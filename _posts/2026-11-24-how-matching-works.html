@@ -1,0 +1,23 @@
+---
+title: "How matching works"
+permalink: "/how-matching-works.html"
+description: "How omezy.net pairs two guests: one interest, a 20-second preference, region queues, and when the search widens."
+layout: "article"
+category: "Chat Culture"
+legacy: true
+---
+<p>Updated 24 November 2026. Matching on Omezy is a queue in the server’s memory. It pairs two people who chose the same format. It does not build a profile and it does not rank a social graph.</p>
+<h2>Same format only</h2>
+<p>Messages waits with Messages. Audio waits with Audio. Camera waits with Camera. A text user is never handed a video partner to “upgrade” the chat.</p>
+<h2>The interest tag</h2>
+<p>You may type one tag. The server trims it, puts it in lowercase, collapses extra spaces, and keeps at most 32 characters. If you paste several topics separated by commas, only the first one that survives that cleanup is kept for a guest.</p>
+<p>While the tag is still required, Omezy looks for a waiting person who has the same tag. Shared tags score the match. If nobody with that tag is waiting, it keeps looking for about 20 seconds. Then it sends “No interest match yet — expanding to anyone...” and drops the tag requirement. You can still be paired with someone who typed a different topic, or none.</p>
+<p>An empty interest box skips that 20-second preference. The queue looks for anyone in your format and region immediately.</p>
+<h2>Region</h2>
+<p>Same country uses a queue for your geolocated country, and can also take a worldwide waiter whose country code matches yours. Other countries does the reverse: it avoids your own country code. Worldwide uses the open queue from the start.</p>
+<p>Country comes from the IP address, not from a form you fill in. If you chose Same country or Other countries and the wait runs long, the server can set a wider search and tell you it is expanding to all regions. That second wait is about 30 seconds. Worldwide with no interest does not need this expansion.</p>
+<h2>What both people receive</h2>
+<p>On a pair, each side gets a system line that they are connected, plus the other person’s country and interest list. One side is marked as the call initiator so the video or voice handshake can start. You do not receive an account id you can look up later. The partner id exists for the length of that connection and is what a report refers to.</p>
+<h2>Next search</h2>
+<p>Next clears the current pair and starts the rules again, including the interest preference. A topic that was widened on the previous person is not permanently widened for the next one.</p>
+<p>The queue lives in process memory. A server restart empties it. Anyone still on the page has to enter again. Limits that sit on top of matching are documented in <a href="/guest-limits.html">guest limits</a>.</p>

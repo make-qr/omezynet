@@ -1,0 +1,26 @@
+title: Omezy Journal
+description: Read practical guides about online conversations, random chat etiquette, and staying safe when meeting people online.
+url: https://omezy.net
+baseurl: ""
+lang: en
+timezone: UTC
+chat_url: https://minglezy.com/
+google_analytics: G-W6K41T3S0F
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - vendor
+  - .bundle
+  - .live
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article

@@ -1,0 +1,17 @@
+{% assign is_strong = false %}
+{% if page.cta_strength == 'strong' %}{% assign is_strong = true %}{% endif %}
+
+{% if is_strong %}
+<aside class="chat-cta-box chat-cta-box--strong" aria-label="Start chatting on Minglezy">
+  <p class="chat-cta-lead">Ready to try a conversation?</p>
+  <p class="chat-cta-actions">
+    <a class="btn chat-cta-link" href="{{ site.chat_url }}" data-cta="chat" data-cta-placement="end">Start chatting on Minglezy</a>
+    <a class="btn btn-outline" href="{{ '/category/safety/' | relative_url }}">Random chat safety guides</a>
+  </p>
+</aside>
+{% else %}
+<aside class="chat-cta-box chat-cta-box--soft" aria-label="Start chatting on Minglezy">
+  <p class="chat-cta-lead text-muted">Want a low-pressure stranger chat after this?</p>
+  <p><a class="btn btn-outline chat-cta-link" href="{{ site.chat_url }}" data-cta="chat" data-cta-placement="end-soft">Start chatting on Minglezy</a></p>
+</aside>
+{% endif %}

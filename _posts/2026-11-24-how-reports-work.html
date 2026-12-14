@@ -1,0 +1,30 @@
+---
+title: "How reports work"
+permalink: "/how-reports-work.html"
+description: "What the Omezy Report button stores, when a third report disconnects someone, and what disappears on a server restart."
+layout: "article"
+category: "Safety"
+legacy: true
+---
+<p>Updated 24 November 2026. Report is a button inside the chat, not a form that opens a case number or an email thread.</p>
+<h2>What you are asked</h2>
+<p>The button opens a prompt: “Why are you reporting this stranger?” The prefilled reason is “inappropriate”. Cancel sends nothing. If you confirm, the reason is trimmed to 80 characters. The client does not ask for notes, so the note field is empty. The mode and the current partner id go with the report.</p>
+<h2>Where it goes</h2>
+<p>The page does two things. It sends a report over the open chat socket, and it posts the same reason to <code>/api/reports</code>. Both copies sit in a list in server memory. The list keeps the latest 500 items. The post is also written to the server log.</p>
+<p>The chat then shows that the report was sent and that you can skip. Skipping is your action. The report itself does not automatically press Next for you.</p>
+<h2>When someone is disconnected</h2>
+<p>The ban rule is on the posted report, not on a reviewer. If three stored reports share the same partner id, and that person’s connection is still open, the server:</p>
+<ul>
+<li>adds their IP to an in-memory banned set</li>
+<li>tells them they have been banned for repeated reports</li>
+<li>closes their socket</li>
+</ul>
+<p>A banned IP is refused on the next connection with “You are banned from Omezy.” The refusal lasts until the server process restarts. There is no appeal form on the site. If the partner has already disconnected, the third report has nobody left to kick, but the report is still stored.</p>
+<h2>What this does not do</h2>
+<ul>
+<li>It does not email you a decision.</li>
+<li>It does not show you the other person’s reports.</li>
+<li>It does not survive a deploy or a restart. Memory is wiped, including bans.</li>
+<li>It does not scan the camera with an automated image filter. The check is the report count above.</li>
+</ul>
+<p>For an urgent problem that a restart would erase, write to <a href="mailto:contact@omezy.net">contact@omezy.net</a> with the time and the mode. Do not send copies of someone else’s identity documents. Day-to-day habits are in the <a href="/safety-tips.html">safety tips</a>.</p>

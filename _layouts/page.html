@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="page-static">
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.archive_notice %}
+    <aside class="archive-notice">Archived policy for the original Omezy chat service. For questions about Omezy Journal, contact <a href="mailto:contact@omezy.net">contact@omezy.net</a>.</aside>
+  {% endif %}
+  {{ content }}
+</article>

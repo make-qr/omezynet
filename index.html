@@ -1,0 +1,46 @@
+---
+layout: default
+title: Guides to meeting people online
+full_width: true
+---
+<section class="hero">
+  <h1>Better conversations start here</h1>
+  <p class="hero-lead">Explore conversation tips, online safety, and the culture of meeting strangers on the internet.</p>
+</section>
+
+{% assign featured = site.posts | where: 'url', '/after-omegle-shutdown.html' | first %}
+{% assign safety = site.posts | where: 'url', '/safety-tips.html' | first %}
+<section class="featured-grid" aria-label="Featured articles">
+  <article class="featured-card featured-primary">
+    <p class="hero-kicker">Featured article</p>
+    <h2><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
+    <p>How the end of Omegle changed where people go to meet someone new online.</p>
+    <a class="btn" href="{{ featured.url | relative_url }}">Read the article</a>
+  </article>
+  <article class="featured-card">
+    <p class="hero-kicker">Safety</p>
+    <h2><a href="{{ safety.url | relative_url }}">How to connect with strangers safely</a></h2>
+    <p>Recognize red flags, protect your privacy, and leave a conversation when you need to.</p>
+    <a class="btn btn-outline" href="{{ safety.url | relative_url }}">Read the safety guide</a>
+  </article>
+</section>
+
+<section class="home-section" aria-labelledby="guide-title">
+  <div class="section-heading-row">
+    <h2 class="section-title" id="guide-title">Explore the guides</h2>
+    <a href="{{ '/guides.html' | relative_url }}">All articles &rarr;</a>
+  </div>
+  <div class="post-card-grid">
+    {% assign picks = 'chat-for-language-practice,find-friends-online,text-voice-or-video' | split: ',' %}
+    {% for slug in picks %}
+      {% assign path = slug | prepend: '/' | append: '.html' %}
+      {% assign post = site.posts | where: 'url', path | first %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="topic-title">
+  <h2 class="section-title" id="topic-title">Browse by topic</h2>
+  {% include category-pills.html %}
+</section>

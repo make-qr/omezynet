@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="page-static">
+  <p class="hero-kicker"><a href="{{ '/guides.html' | relative_url }}">All articles</a> / {{ page.category | escape }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.legacy %}
+    <aside class="archive-notice">From the Omezy chat archive. This article describes the original Omezy service. For current chat, visit <a href="{{ site.chat_url }}">Minglezy</a>.</aside>
+  {% endif %}
+  {{ content }}
+  {% include chat-cta.html %}
+</article>
