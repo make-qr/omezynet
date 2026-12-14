@@ -1,37 +1,54 @@
 ---
 layout: default
-title: Guides to meeting people online
+title: Talk to Strangers Online
+description: "Looking for an Omegle alternative? Omezy Journal explains what happened to Omegle, compares text and video chat, and shows how to start a video chat on Minglezy."
 full_width: true
 ---
-<section class="hero">
-  <h1>Better conversations start here</h1>
-  <p class="hero-lead">Explore conversation tips, online safety, and the culture of meeting strangers on the internet.</p>
+<section class="chat-hero" aria-labelledby="home-title">
+  <div class="chat-hero-copy">
+    <h1 id="home-title">Talk to strangers</h1>
+    <p>Choose how you want to meet someone new. Explore text chat or start a face-to-face conversation.</p>
+  </div>
+  <div class="chat-choices">
+    <a class="chat-choice chat-choice-video" href="#chat">
+      <span class="mode-icon mode-icon-video" aria-hidden="true"></span>
+      <span><strong>Video Chat</strong><small>Talk face to face</small></span>
+      <span class="mode-arrow" aria-hidden="true">&darr;</span>
+    </a>
+    <a class="chat-choice chat-choice-text" href="#text-chat">
+      <span class="mode-icon mode-icon-text" aria-hidden="true"></span>
+      <span><strong>Text Chat</strong><small>Read about text-only conversations</small></span>
+      <span class="mode-arrow" aria-hidden="true">&darr;</span>
+    </a>
+  </div>
+  <img class="chat-hero-image" src="{{ '/assets/images/online-conversation.webp' | relative_url }}" width="1900" height="828" alt="Two adults smiling during an online conversation" fetchpriority="high" decoding="async">
 </section>
 
-{% assign featured = site.posts | where: 'url', '/after-omegle-shutdown.html' | first %}
-{% assign safety = site.posts | where: 'url', '/safety-tips.html' | first %}
-<section class="featured-grid" aria-label="Featured articles">
-  <article class="featured-card featured-primary">
-    <p class="hero-kicker">Featured article</p>
-    <h2><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
-    <p>How the end of Omegle changed where people go to meet someone new online.</p>
-    <a class="btn" href="{{ featured.url | relative_url }}">Read the article</a>
-  </article>
-  <article class="featured-card">
-    <p class="hero-kicker">Safety</p>
-    <h2><a href="{{ safety.url | relative_url }}">How to connect with strangers safely</a></h2>
-    <p>Recognize red flags, protect your privacy, and leave a conversation when you need to.</p>
-    <a class="btn btn-outline" href="{{ safety.url | relative_url }}">Read the safety guide</a>
-  </article>
+<div class="chat-preview">
+  <section class="chat-section chat-section-text" id="text-chat" aria-labelledby="text-chat-title" tabindex="-1">
+    <div>
+      <h2 id="text-chat-title">Text-only chat</h2>
+      <p>Omezy’s original text chat is archived. Read how it worked and what to look for in a text-only chat service.</p>
+    </div>
+    <a class="btn btn-outline" href="{{ '/text-voice-or-video.html' | relative_url }}">Read the text chat guide</a>
+  </section>
+</div>
+
+<section class="home-section feature-story" aria-labelledby="feature-title">
+  <div>
+    <h2 id="feature-title"><a href="{{ '/after-omegle-shutdown.html' | relative_url }}">What happened to Omegle?</a></h2>
+    <p>Read what changed after Omegle shut down and what to check before joining another random chat site.</p>
+  </div>
+  <a class="feature-story-link" href="{{ '/after-omegle-shutdown.html' | relative_url }}">Read the article <span aria-hidden="true">&rarr;</span></a>
 </section>
 
-<section class="home-section" aria-labelledby="guide-title">
+<section class="home-section" aria-labelledby="start-title">
   <div class="section-heading-row">
-    <h2 class="section-title" id="guide-title">Explore the guides</h2>
-    <a href="{{ '/guides.html' | relative_url }}">All articles &rarr;</a>
+    <h2 id="start-title">Start here</h2>
+    <a href="{{ '/guides.html' | relative_url }}">All articles</a>
   </div>
   <div class="post-card-grid">
-    {% assign picks = 'chat-for-language-practice,find-friends-online,text-voice-or-video' | split: ',' %}
+    {% assign picks = 'text-voice-or-video,safety-tips,chat-for-language-practice' | split: ',' %}
     {% for slug in picks %}
       {% assign path = slug | prepend: '/' | append: '.html' %}
       {% assign post = site.posts | where: 'url', path | first %}
@@ -41,6 +58,18 @@ full_width: true
 </section>
 
 <section class="home-section" aria-labelledby="topic-title">
-  <h2 class="section-title" id="topic-title">Browse by topic</h2>
+  <div class="section-heading-row">
+    <h2 id="topic-title">Browse by topic</h2>
+  </div>
   {% include category-pills.html %}
 </section>
+
+{% include home-chat-guides.html %}
+
+  <section class="chat-section home-section" id="chat" aria-labelledby="chat-title" tabindex="-1">
+    <div>
+      <h2 id="chat-title">Start a video chat</h2>
+      <p>Minglezy supports live video and messages during the call.</p>
+    </div>
+    <a class="btn chat-launch chat-cta-link" href="{{ site.chat_url }}" data-cta="chat" data-cta-placement="home-chat">Chat on Minglezy <span aria-hidden="true">&nearr;</span></a>
+  </section>

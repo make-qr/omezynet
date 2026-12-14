@@ -1,6 +1,4 @@
 <article class="post-card">
-  <div class="post-card-body">
-    <p class="post-card-meta">{{ include.post.category | escape }}</p>
-    <h3 class="post-card-title"><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h3>
-  </div>
+  <p class="post-card-meta">{{ include.post.category | escape }}</p>
+  <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h3>
 </article>

@@ -1,12 +1,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
-<link rel="icon" href="{{ '/assets/images/favicon-96x96.png' | relative_url }}" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=2">
+<link rel="icon" href="{{ '/assets/images/journal-mark.svg' | relative_url }}" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=11">
 {% if site.google_analytics %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
 <script>
@@ -27,6 +22,15 @@
   });
 </script>
 {% endif %}
+{% if jekyll.environment == 'production' and site.adsense_publisher %}
+<meta name="google-adsense-account" content="{{ site.adsense_publisher }}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense_publisher }}" crossorigin="anonymous"></script>
+{% endif %}
 {% feed_meta %}
 {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
-{% seo %}
+{% if page.url == '/' %}
+  <title>{{ page.title | escape }}</title>
+  {% seo title=false %}
+{% else %}
+  {% seo %}
+{% endif %}

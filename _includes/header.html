@@ -1,18 +1,11 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <img
-        class="brand-icon"
-        src="{{ '/assets/images/omezy-brand.svg' | relative_url }}"
-        alt="Omezy"
-        width="120"
-        height="32"
-        decoding="async"
-      >
-      <span class="brand-text">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home">
+      <img class="brand-icon" src="{{ '/assets/images/journal-mark.svg' | relative_url }}" width="36" height="36" alt="">
+      {% unless page.url == '/' %}<span class="brand-text">
         <strong>Omezy</strong>
         <small>Journal</small>
-      </span>
+      </span>{% endunless %}
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -21,7 +14,7 @@
       <a href="{{ '/guides.html' | relative_url }}">Articles</a>
       <a href="{{ '/category/safety/' | relative_url }}">Safety</a>
       <a href="{{ '/about.html' | relative_url }}">About</a>
-      <a class="nav-cta chat-cta-link" href="{{ site.chat_url }}" data-cta="chat" data-cta-placement="nav">Chat</a>
+      <a class="nav-cta" href="{% if page.url != '/' %}{{ '/' | relative_url }}{% endif %}#chat">Chat</a>
     </nav>
   </div>
 </header>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Omezy Journal mark</title>
+  <rect width="64" height="64" rx="17" fill="#172b59"/>
+  <path d="M17 36c0-9 6-15 15-15h2c7 0 12 5 12 12s-5 12-12 12h-3l-8 5v-9" fill="none" stroke="#a9c6ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/>
+  <path d="M28 32h10" stroke="#f7fcff" stroke-linecap="round" stroke-width="4.5"/>
+  <circle cx="46" cy="17" r="4.5" fill="#acdccc"/>
+</svg>
